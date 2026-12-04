@@ -36,7 +36,9 @@ House rules for working on any project. They apply to every AI agent (Claude Cod
 - If CI runs the tests, let CI do it once. Do not run the same suite locally and in CI, and do not wait for a second CI run after a tiny follow-up commit. Cancel duplicate runs.
 
 ## 7. Commits
-- Finish all open requests first, then test, then make one commit. No commit per small step.
+- Only commit when the user says so ("commit", "push", "release", ...). Otherwise leave the changes uncommitted and just say they are ready.
+- If the working tree has many changes you did not make (other sessions, the user's own work), the user most likely does not want a commit. Do not commit; ask first.
+- When you do commit: finish all open requests first, then test, then make one commit. No commit per small step.
 - Work on the main checkout and main branch unless the project says otherwise. No git worktrees unless asked.
 - Never commit secrets (.env, keys, tokens, keystores).
 
