@@ -35,7 +35,24 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 - Spacing scale (4 / 8 / 12 / 16 / 24 / 32), radius scale, font sizes, one font family.
 - Every component uses only tokens. No magic numbers.
 
-## 5. Consistency rules
+## 5. Modular: fixed components first
+- Before building screens, make a small set of fixed base components (templates): button, icon button, toggle, input, menu, list row, card, dialog, toast, scroll frame, empty state.
+- Every screen is built only from these. No one-off copies with slightly different padding, radius or colours, so there is no pile of near-identical components.
+- Need a variant? Add a prop to the base component (size, kind), don't make a new component.
+- Change the look in one place (the base component or tokens) and it changes everywhere.
+
+## 6. Never pop, always fade
+- Nothing just appears or disappears (visible true/false, `{#if}` without a transition, `display: none` switches). Everything that shows, hides or swaps fades, slides or cross-fades.
+- Sidebars and panels slide + fade out, toggled backgrounds fade, new content cross-fades in. Short and calm: about 150-300 ms, ease-out.
+- Respect "reduce motion": then just a quick fade, no movement.
+- In Svelte 5 transitions are local: when an outer `{#if}` toggles, use `|global` so the fade still plays.
+
+## 7. Scroll frames fade at the edges
+- Every scrolling area (lists, lyrics, menus, side panels, sheets) gets a soft gradient fade at the top and bottom edge where content is cut off, instead of a hard cut.
+- Use a mask (`mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent)`) or the app's shared helper (e.g. a `fadeEdges` action), and only show the fade on the side where there is more to scroll.
+- Put it in the base scroll-frame component (rule 5) so every list gets it.
+
+## 8. Consistency rules
 - Spacing: same gaps for the same things everywhere. Alignment: things in a row share a baseline/centre line; check centring of icons in buttons.
 - Build new screens from the app's existing components (copy the real values), not a "similar vibe".
 - Flat UI: no random shadows, glows or coloured borders. Effects only as background accent.
@@ -47,6 +64,6 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 - Hide empty sections instead of showing empty blocks.
 - Text must stay readable on every background (check contrast).
 
-## 6. Check before you show
+## 9. Check before you show
 - Run the app, take screenshots of every new or changed screen and state, zoom in on icons, spacing and alignment, fix what looks off.
 - End with a screenshot for the user (see the `dev-build` skill for commit, docs and test rules).

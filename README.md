@@ -7,7 +7,7 @@ My skills for AI coding agents. They work with Claude Code, Codex, Antigravity, 
 | Skill | When it runs | What it does |
 |---|---|---|
 | [`dev-build`](dev-build/SKILL.md) | Work on any project, or say "dev-build" | No AI credit in commits or PRs, short answers, a screenshot after UI work, keeps docs current, gives big text jobs and big tests to cheaper agents, release steps |
-| [`app-make`](app-make/SKILL.md) | Making or changing an app, or say "app-make" | Picks the stack ("lightweight" = Tauri + Svelte), custom titlebar, own icon set, one set of colours, spacing and fonts |
+| [`app-make`](app-make/SKILL.md) | Making or changing an app, or say "app-make" | Picks the stack ("lightweight" = Tauri + Svelte), custom titlebar, own icon set, one set of colours, spacing and fonts, fixed base components, fades instead of popping, faded scroll edges |
 
 ## Layout
 
