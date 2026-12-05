@@ -51,6 +51,8 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 - Every scrolling area (lists, lyrics, menus, side panels, sheets) gets a soft gradient fade at the top and bottom edge where content is cut off, instead of a hard cut.
 - Use a mask (`mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent)`) or the app's shared helper (e.g. a `fadeEdges` action), and only show the fade on the side where there is more to scroll.
 - Put it in the base scroll-frame component (rule 5) so every list gets it.
+- Style the scrollbar too: never leave the default system scrollbar (a white or grey block/track on the side). Use a thin bar in the app's colours with a transparent track, or hide it where it is not needed (e.g. overlay bar that fades in on hover/scroll). Set it once globally and in the scroll-frame component (`scrollbar-width: thin; scrollbar-color: <thumb> transparent;` plus `::-webkit-scrollbar` rules).
+- Check every scrolling area (also dialogs, menus, dropdowns, text areas, code blocks) in dark and light theme for leftover white scrollbars, tracks or corners (`::-webkit-scrollbar-corner`).
 
 ## 8. Consistency rules
 - Spacing: same gaps for the same things everywhere. Alignment: things in a row share a baseline/centre line; check centring of icons in buttons.
