@@ -79,6 +79,11 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 - Hide empty sections instead of showing empty blocks.
 - Text must stay readable on every background (check contrast).
 
-## 11. Check before you show
+## 11. Release workflow by default
+- Unless the user explicitly opts out, include a CI release workflow in every app project.
+- On pushes to the default branch, build distributable artifacts for all supported targets, sign them, and publish a versioned release. Follow the project's existing versioning convention and ensure each release has a unique version/tag.
+- Store signing credentials only in the CI provider's secret store; never commit them. If required credentials are missing, fail clearly instead of publishing unsigned artifacts.
+
+## 12. Check before you show
 - Run the app, take screenshots of every new or changed screen and state, zoom in on icons, spacing and alignment, fix what looks off.
 - End with a screenshot for the user (see the `dev-build` skill for commit, docs and test rules).
