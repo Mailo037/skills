@@ -46,6 +46,7 @@ Use the answers to set the radius, icon treatment and scale tokens before buildi
 Before building screens, set up one tokens file (CSS variables or theme module):
 - Colours: background layers, text levels, one accent colour. No random new colours in components.
 - Spacing scale (4 / 8 / 12 / 16 / 24 / 32), radius scale, font sizes, one font family.
+- Font: pick one that fits the app's vibe, not always Inter. Examples: Figtree or Plus Jakarta Sans (friendly, soft), Manrope or Outfit (clean, modern), DM Sans (calm, simple), Geist or IBM Plex Sans (technical, tools), Space Grotesk (bold, a bit playful). If you are not sure what fits, just use Inter. Write the choice and why in `design.md`, and ship the font with the app (no loading from the web at runtime).
 - Every component uses only tokens. No magic numbers.
 
 ## 7. Modular: fixed components first
