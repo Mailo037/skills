@@ -84,8 +84,10 @@ Before building screens, set up one tokens file (CSS variables or theme module):
   - A box inside a rounded box with padding: outer radius minus the padding (never below `--radius-sm`), so both corners run parallel.
   - Really round things: avatars, dots, switch knobs, spinners, play buttons (`50%`).
   - Parts touching a screen or window edge (bottom sheets, side panels): round only the free corners, with the same token.
+- Not too many radii: the whole app has only 2 radius tokens (`--radius` and `--radius-sm`), plus `50%` for round things. Never add a third "medium" or "large" one just for one place.
 - No other values. Not 7, 9, 12 or 14 "because it looked nicer here". Many almost-equal radii make an app look messy, even if nobody can say why.
-- Check: search the code for `border-radius` (or the toolkit's corner setting) and count the different values. More than about 4 means it needs a clean-up.
+- Never write a radius as a number in a component. Always use the token, so a new value cannot sneak in.
+- Check: search the code for `border-radius` (or the toolkit's corner setting) and count the different values. More than 3 (the two tokens and `50%`) means it needs a clean-up.
 
 ## 7. Modular: fixed components first
 - Before building screens, make a small set of fixed base components (templates): button, icon button, toggle, input, menu, list row, card, dialog, toast, scroll frame, empty state.
