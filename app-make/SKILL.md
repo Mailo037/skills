@@ -99,6 +99,16 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 - Respect "reduce motion": then just a quick fade, no movement.
 - In Svelte 5 transitions are local: when an outer `{#if}` toggles, use `|global` so the fade still plays.
 
+**Sidebars: always collapsible, always animated**
+- Every sidebar (navigation, library, details, queue) can be collapsed and opened again: a button in or next to it, plus a keyboard shortcut on desktop. Remember the state between starts.
+- Collapsed means a slim icon rail (icons only, same size and place as when open), or fully hidden when the content still makes sense without it.
+- The animation must be smooth: the width slides (about 200-250 ms, ease-out), labels fade out before the width shrinks and fade in after it grows, so text never squeezes, wraps or gets cut mid-letter. Animate with `transform` or one width change, not by re-laying out every row.
+- Icons stay on the same spot and line while it opens or closes. They must not jump, move sideways or change size.
+- The main content follows smoothly at the same speed. It never jumps to its new width after the sidebar is done.
+- When collapsed: every icon gets a tooltip with its label, the active item still shows its lighter fill, and nothing important (counts, the current page) is lost.
+- On small screens (phone width) the sidebar becomes a drawer that slides in over the content, with the page dimmed behind it; tap outside or swipe to close.
+- Check it in screenshots open, closed and halfway through the animation (slow it down if needed).
+
 ## 9. Scroll frames fade at the edges
 - Every scrolling area (lists, lyrics, menus, side panels, sheets) gets a soft gradient fade at the top and bottom edge where content is cut off, instead of a hard cut.
 - Use a mask (`mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent)`) or the app's shared helper (e.g. a `fadeEdges` action), and only show the fade on the side where there is more to scroll.
