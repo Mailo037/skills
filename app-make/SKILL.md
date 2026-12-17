@@ -1,6 +1,6 @@
 ---
 name: app-make
-description: Use when creating a new app or building/changing an app's screens, or when the user says "app-make". Picks the right stack (e.g. "lightweight" = Tauri + Svelte) and keeps the app consistent - custom titlebar, own icon set, colours, spacing, alignment.
+description: Use when creating a new app or building/changing an app's screens, or when the user says "app-make". Picks the right stack (e.g. "lightweight" = Tauri + Svelte) and keeps the app consistent and calm - custom titlebar, own rounded icon set, quiet colours, few outlines and dividers, no filler text.
 ---
 
 # app-make
@@ -63,14 +63,14 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 ## 9. Scroll frames fade at the edges
 - Every scrolling area (lists, lyrics, menus, side panels, sheets) gets a soft gradient fade at the top and bottom edge where content is cut off, instead of a hard cut.
 - Use a mask (`mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 32px), transparent)`) or the app's shared helper (e.g. a `fadeEdges` action), and only show the fade on the side where there is more to scroll.
-- Put it in the base scroll-frame component (rule 5) so every list gets it.
+- Put it in the base scroll-frame component (rule 7) so every list gets it.
 - Style the scrollbar too: never leave the default system scrollbar (a white or grey block/track on the side). Use a thin bar in the app's colours with a transparent track, or hide it where it is not needed (e.g. overlay bar that fades in on hover/scroll). Set it once globally and in the scroll-frame component (`scrollbar-width: thin; scrollbar-color: <thumb> transparent;` plus `::-webkit-scrollbar` rules).
 - Check every scrolling area (also dialogs, menus, dropdowns, text areas, code blocks) in dark and light theme for leftover white scrollbars, tracks or corners (`::-webkit-scrollbar-corner`).
 
 ## 10. Consistency rules
 - Spacing: same gaps for the same things everywhere. Alignment: things in a row share a baseline/centre line; check centring of icons in buttons.
 - Build new screens from the app's existing components (copy the real values), not a "similar vibe".
-- Flat UI: no random shadows, glows or coloured borders. Effects only as background accent.
+- Flat UI: no random shadows, glows or coloured borders. Effects only as background accent (see rule 11).
 - Buttons: rounded squares with radius by height; round only for avatars, dots, knobs, play buttons.
 - No ALL-CAPS labels, no `[ bracket ]` labels.
 - Dialogs and toasts: title + short text + needed buttons only.
@@ -79,11 +79,44 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 - Hide empty sections instead of showing empty blocks.
 - Text must stay readable on every background (check contrast).
 
-## 11. Release workflow by default
+## 11. Calm and quiet, no clutter
+The app should feel calm. When in doubt, take something away instead of adding it.
+
+**Few outlines**
+- Do not put a border around every card, button, input and tile. Separate things with a slightly lighter background or with space.
+- Selected or active items (tabs, nav rows, chips, tiles): a lighter fill only, never an outline or ring.
+- Use a border only where it is really needed (e.g. an input on a surface of the same colour), then thin and low contrast.
+
+**Calm colours, no gradients**
+- Neutral, muted colours: a dark or light neutral background, soft greys for layers and text, one accent colour used only for the main action and the current state.
+- No neon, no large saturated areas, no rainbow of status colours.
+- No gradients (backgrounds, buttons, text, borders, icons) unless the user asks for them. Only exception: the functional scroll-edge fade (rule 9).
+
+**Rounded icons**
+- Icons have rounded corners and rounded line ends (`stroke-linecap="round"`, `stroke-linejoin="round"`). No sharp, pointy icons.
+- Icon tiles and icon buttons are rounded too.
+
+**Few dividers**
+- Do not draw a line between every row, section and panel. Group with spacing and background instead.
+- At most one divider where two big areas meet, and only if space alone does not make it clear.
+
+**No dead text**
+Every piece of text must help the user do or understand something. Remove filler like this:
+- The maker or company name in the titlebar or sidebar (e.g. "Kraden Labs").
+- A tagline under the app name (e.g. "Storage utility").
+- Small uppercase eyebrow labels or breadcrumbs above the page title (e.g. "Your system / Overview") when the sidebar already shows where you are.
+- Section numbers like "01", "02" and labels that repeat the card title.
+- Subtitles that only say the title again in more words (e.g. "Inspect your files and see what is using memory" under "Storage at a glance").
+- Version numbers, "beta" pills or decorative text that nobody asked for.
+
+Test: cover the text with your finger. If the user would not miss it, delete it. The page title alone is usually enough.
+
+## 12. Release workflow by default
 - Unless the user explicitly opts out, include a CI release workflow in every app project.
 - On pushes to the default branch, build distributable artifacts for all supported targets, sign them, and publish a versioned release. Follow the project's existing versioning convention and ensure each release has a unique version/tag.
 - Store signing credentials only in the CI provider's secret store; never commit them. If required credentials are missing, fail clearly instead of publishing unsigned artifacts.
 
-## 12. Check before you show
+## 13. Check before you show
 - Run the app, take screenshots of every new or changed screen and state, zoom in on icons, spacing and alignment, fix what looks off.
+- Then go through rule 11 once more: count outlines, dividers, gradients and bits of text on the screen and remove what is not needed.
 - End with a screenshot for the user (see the `dev-build` skill for commit, docs and test rules).
