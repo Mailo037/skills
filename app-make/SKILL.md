@@ -1,6 +1,6 @@
 ---
 name: app-make
-description: Use when creating a new app or building/changing an app's screens, or when the user says "app-make". Picks the right stack (e.g. "lightweight" = Tauri + Svelte) and keeps the app consistent and calm - custom titlebar, own rounded icon set, quiet colours, few outlines and dividers, no filler text.
+description: Use when creating a new app or building/changing an app's screens, or when the user says "app-make". Picks the right stack (e.g. "lightweight" = Tauri + Svelte) and keeps the app consistent and calm - custom titlebar, own rounded icon set, one corner radius, quiet colours, few outlines and dividers, no filler text, and a written-down design language.
 ---
 
 # app-make
@@ -20,7 +20,7 @@ If unsure, pick the lighter option and say so in one line. Every app must run on
 
 ## 2. Ask two visual preference questions
 When the user's visual preferences are not already clear, ask these two questions before choosing the final visual direction:
-1. Should the app use mostly rounded shapes or mostly square/angular shapes?
+1. Should the app use mostly rounded shapes or mostly square/angular shapes? (This sets the one corner radius, rule 6.)
 2. Should icons be partially filled or fully filled, and should the overall UI feel compact/small or spacious/large?
 
 Use the answers to set the radius, icon treatment and scale tokens before building screens. If the user does not specify a preference, choose a consistent default and record it in `design.md`; do not ask the same preference again for every screen.
@@ -30,6 +30,34 @@ Use the answers to set the radius, icon treatment and scale tokens before buildi
 - `design.md` records the app's visual direction and shared design system: colours, typography, spacing, components and interaction/motion rules.
 - `agents.md` records project-specific instructions for AI agents, including the chosen stack, architecture conventions and checks to run.
 - Keep both files consistent with the app as it evolves.
+
+**Find the design language and write it down**
+Before changing an app that already exists, find its design language first, then put it at the top of `design.md` so every agent keeps it.
+- Look at: the tokens file (colours, sizes, radius, font, easing), the base components, and 2-3 screenshots of the main screens.
+- Count which values the code really uses, e.g. `grep -rhoE "border-radius:[^;]+" src | sort | uniq -c | sort -rn` (same for colours, font sizes, gaps). The values used most are the real system; rare ones are usually mistakes to clean up, not new rules.
+- Write a short "Design language" block, one line each. Every line is a rule you can check, not a mood word:
+  - **Feel**: the app in one sentence.
+  - **Surface**: how things stand out (fill, border or shadow).
+  - **Shape**: the one radius, and what is fully round.
+  - **Colour**: background, text levels, the one accent and where it is allowed.
+  - **Type**: font, base size, weights.
+  - **Motion**: duration, easing, what moves.
+  - **Signature**: the one or two things that make it this app. Used sparingly.
+  - **Never**: the things that would break the look.
+- Under it: the tokens with their values, then every exception with its reason.
+- If the code and `design.md` disagree, ask the user which one is right, then fix the other.
+
+Example (a dark music app):
+```
+Feel: dark, calm and alive. Near black with one pink accent.
+Surface: flat panels on a soft background glow. Things stand out by a solid fill, never a border or shadow.
+Shape: one radius, 10 px. 6 px for tiny badges. Round only for avatars, knobs, dots and play buttons.
+Colour: one text colour at 4 strengths (100 / 72 / 56 / 22 %). Pink only for the current state and the main action.
+Type: one font, small (13.5 px body), no ALL-CAPS.
+Motion: 150-350 ms ease-out. Buttons spring a little on press, icons morph between states.
+Signature: ASCII characters as an accent only (background raster, loading shimmer).
+Never: outlines, glow on panels, [ bracket ] labels, pill buttons.
+```
 
 ## 4. Always a custom titlebar (desktop)
 - Hide the system frame (Tauri: `decorations: false`) and draw your own titlebar: app logo, drag area, own min/max/close buttons.
@@ -44,10 +72,20 @@ Use the answers to set the radius, icon treatment and scale tokens before buildi
 
 ## 6. Design tokens first
 Before building screens, set up one tokens file (CSS variables or theme module):
-- Colours: background layers, text levels, one accent colour. No random new colours in components.
-- Spacing scale (4 / 8 / 12 / 16 / 24 / 32), radius scale, font sizes, one font family.
+- Colours: background layers, text levels, one accent colour. No random new colours in components. Easy text levels: one text colour at a few strengths (e.g. 100 / 72 / 56 / 22 % opacity) instead of many greys.
+- Spacing scale (4 / 8 / 12 / 16 / 24 / 32), one corner radius (below), font sizes, one font family, one easing curve.
 - Font: pick one that fits the app's vibe, not always Inter. Examples: Figtree or Plus Jakarta Sans (friendly, soft), Manrope or Outfit (clean, modern), DM Sans (calm, simple), Geist or IBM Plex Sans (technical, tools), Space Grotesk (bold, a bit playful). If you are not sure what fits, just use Inter. Write the choice and why in `design.md`, and ship the font with the app (no loading from the web at runtime).
 - Every component uses only tokens. No magic numbers.
+
+**One corner radius for (almost) everything**
+- Pick one radius and use it everywhere: cards, panels, buttons, inputs, menus, dialogs, tiles, covers, chips, tooltips. Keep it in one token (`--radius`, e.g. 10 px). This is the biggest single thing that makes an app look like one product.
+- Only these exceptions:
+  - Tiny things (badges, checkboxes, keycaps, about 24 px and smaller): one small token, `--radius-sm` (e.g. 6 px).
+  - A box inside a rounded box with padding: outer radius minus the padding (never below `--radius-sm`), so both corners run parallel.
+  - Really round things: avatars, dots, switch knobs, spinners, play buttons (`50%`).
+  - Parts touching a screen or window edge (bottom sheets, side panels): round only the free corners, with the same token.
+- No other values. Not 7, 9, 12 or 14 "because it looked nicer here". Many almost-equal radii make an app look messy, even if nobody can say why.
+- Check: search the code for `border-radius` (or the toolkit's corner setting) and count the different values. More than about 4 means it needs a clean-up.
 
 ## 7. Modular: fixed components first
 - Before building screens, make a small set of fixed base components (templates): button, icon button, toggle, input, menu, list row, card, dialog, toast, scroll frame, empty state.
@@ -72,7 +110,8 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 - Spacing: same gaps for the same things everywhere. Alignment: things in a row share a baseline/centre line; check centring of icons in buttons.
 - Build new screens from the app's existing components (copy the real values), not a "similar vibe".
 - Flat UI: no random shadows, glows or coloured borders. Effects only as background accent (see rule 11).
-- Buttons: rounded squares with radius by height; round only for avatars, dots, knobs, play buttons.
+- Buttons: rounded squares with the shared radius (rule 6), not pills; round only for avatars, dots, knobs, play buttons. An icon never sits in a circle, icon backgrounds are rounded squares too.
+- Even edge insets: a button, clear `x` or badge at the edge of an input or bar is as far from the side as from the top and bottom.
 - No ALL-CAPS labels, no `[ bracket ]` labels.
 - Dialogs and toasts: title + short text + needed buttons only.
 - Never native browser UI (alert, default select, date picker); build custom ones in the app style.
