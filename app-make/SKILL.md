@@ -1,6 +1,6 @@
 ---
 name: app-make
-description: Use when creating a new app or building/changing an app's screens, or when the user says "app-make". Picks the right stack (e.g. "lightweight" = Tauri + Svelte) and keeps the app consistent and calm - custom titlebar, own rounded icon set, one corner radius, quiet colours, few outlines and dividers, no filler text, and a written-down design language.
+description: Use when creating a new app or building/changing an app's screens, or when the user says "app-make". Picks the right stack (e.g. "lightweight" = Tauri + Svelte) and keeps the app consistent and calm - custom titlebar, own rounded icon set, one corner radius, quiet colours, few outlines and dividers, right-click menus (long press on mobile), even padding that feels right, no filler text, and a written-down design language.
 ---
 
 # app-make
@@ -96,7 +96,7 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 - Check: search the code for `border-radius` (or the toolkit's corner setting) and count the different values. More than 3 (the two tokens and `50%`) means it needs a clean-up.
 
 ## 7. Modular: fixed components first
-- Before building screens, make a small set of fixed base components (templates): button, icon button, toggle, input, menu, list row, card, dialog, toast, scroll frame, empty state.
+- Before building screens, make a small set of fixed base components (templates): button, icon button, toggle, input, menu, context menu, list row, card, dialog, toast, scroll frame, empty state.
 - Every screen is built only from these. No one-off copies with slightly different padding, radius or colours, so there is no pile of near-identical components.
 - Need a variant? Add a prop to the base component (size, kind), don't make a new component.
 - Change the look in one place (the base component or tokens) and it changes everywhere.
@@ -136,6 +136,24 @@ Before building screens, set up one tokens file (CSS variables or theme module):
 - Settings: split into categories with a left nav, not one long page.
 - Hide empty sections instead of showing empty blocks.
 - Text must stay readable on every background (check contrast).
+
+**Right-click menus (and long press on mobile)**
+- Every thing the user can act on (list rows, cards, tiles, tabs, sidebar items, files, messages) gets a right-click menu with its actions (open, rename, copy, share, delete, ...). Users expect it; do not hide actions only behind a small `...` button.
+- Desktop right-click and mobile long press are the same gesture: both open the same menu with the same actions in the same order. Build one context-menu component and hook it to both (`contextmenu` event plus a long-press of about 450-500 ms on touch).
+- On mobile the menu opens as a bottom sheet (or a menu next to the finger), with a small haptic tap if the platform has it. Long press must not also select text or start the system menu (`user-select: none`, `-webkit-touch-callout: none` on those items).
+- On desktop the same is true the other way round: anything that has a long-press menu on mobile has a right-click menu on desktop. No action exists only on one platform.
+- The menu uses the app's look (rule 6 radius, own icons, fade in, rule 8), never the browser's default menu. Turn off the native menu on app surfaces; keep it only in text fields if copy/paste needs it.
+- Dangerous actions (delete, remove) sit at the bottom, apart from the rest, and ask before they act.
+- If there is a `...` button too, it opens the exact same menu.
+
+**Padding and feel**
+- Padding decides how the app feels. Too little feels cramped and cheap, too much feels empty and slow. Pick it from the spacing scale (rule 6) and keep it the same for the same kind of thing everywhere.
+- Inside a box, the padding is even on all sides, or clearly bigger on the left/right than top/bottom, never random. Text never touches or almost touches an edge.
+- Things that belong together are closer to each other than to the next group (e.g. title and its text 4-8 px, between cards 12-16 px, between sections 24-32 px).
+- Click/tap targets are big enough: at least about 32 px on desktop and 44 px on touch, even when the icon inside is small (grow the padding, not the icon).
+- Rows in a list all have the same height and inner padding; icons, text and buttons line up in the same columns from row to row.
+- Compact or spacious (rule 2) changes the scale for the whole app, not single screens.
+- Check the feel, not only the numbers: look at a screen at 100 % zoom and ask "does it breathe, is anything squeezed, is anything floating alone?". Fix the padding until it feels calm and even.
 
 ## 11. Calm and quiet, no clutter
 The app should feel calm. When in doubt, take something away instead of adding it.
@@ -177,4 +195,6 @@ Test: cover the text with your finger. If the user would not miss it, delete it.
 ## 13. Check before you show
 - Run the app, take screenshots of every new or changed screen and state, zoom in on icons, spacing and alignment, fix what looks off.
 - Then go through rule 11 once more: count outlines, dividers, gradients and bits of text on the screen and remove what is not needed.
+- Check padding and feel (rule 10): even insets, nothing cramped, nothing lost in empty space, same row heights.
+- Right-click every item that can be acted on, and long press it at phone width: both must open the same menu.
 - End with a screenshot for the user (see the `dev-build` skill for commit, docs and test rules).
