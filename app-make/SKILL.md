@@ -84,6 +84,12 @@ Before building screens, set up one tokens file (CSS variables or theme module):
   - A box inside a rounded box with padding: outer radius minus the padding (never below `--radius-sm`), so both corners run parallel.
   - Really round things: avatars, dots, switch knobs, spinners, play buttons (`50%`).
   - Parts touching a screen or window edge (bottom sheets, side panels): round only the free corners, with the same token.
+- The radius follows the icons. Icons and UI must look like they come from the same hand:
+  - Very round, soft icons (big corner rounding, thick round strokes) → large radius (e.g. 12-16 px), soft and friendly.
+  - Slightly rounded icons (small corner rounding, thin strokes) → medium radius (e.g. 8-10 px).
+  - Sharp or square icons → small radius (e.g. 2-4 px) or none.
+  - Pick the icon set first, then set the radius to match it, not the other way round. If the icons change, check the radius again.
+  - Check: put an icon button next to a card and a button at large zoom. The corners of the icon and the corners of the boxes should feel the same.
 - Not too many radii: the whole app has only 2 radius tokens (`--radius` and `--radius-sm`), plus `50%` for round things. Never add a third "medium" or "large" one just for one place.
 - No other values. Not 7, 9, 12 or 14 "because it looked nicer here". Many almost-equal radii make an app look messy, even if nobody can say why.
 - Never write a radius as a number in a component. Always use the token, so a new value cannot sneak in.
